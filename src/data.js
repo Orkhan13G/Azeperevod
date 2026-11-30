@@ -33,5 +33,4 @@ export const paymentMethods = [
  {id:'mastercard',label:'Mastercard',src:'/assets/payments/mastercard.svg',width:65,height:44}
 ];
 
-// Add the supplied logo to public/assets and set this path, e.g. /assets/logo.svg.
-export const brandLogo = null;
+export const brandLogo = "/assets/brand/azeperevod-symbol.svg";
