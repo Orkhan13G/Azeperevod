@@ -14,6 +14,8 @@ This is the durable project handoff requested by the owner after approving the s
 
 ## Owner preferences and lessons
 
+Use the friend’s checklist to scope website changes. Treat the four reference sites as guidance for the listed items. Preserve working features outside the checklist unless the owner specifically requests a change.
+
 The owner wants implementation and publication, with concise progress updates and little repeated setup or confirmation. Inspect the actual site and code rather than giving generic directions. Preserve existing good behavior while improving layout. Describe the concrete outcome and verification honestly. A normal approved site update has previously included pushing the production branch; assess any new destructive or unrelated action separately.
 
 Earlier replacements were rejected: a generic blue blurred background instead of the original colorful ribbon; huge language selectors and misaligned flags; low-contrast contact text; a separate flag section; a square-looking globe, unreadable country labels, missing wheel zoom, lag and a blue loading circle. These are regression risks, not desired alternatives.
@@ -104,4 +106,4 @@ This document is the portable memory. Keep it current when the owner approves a 
 
 The owner supplied azeperevod-logo.svg (full symbol + Azeperevod.com wordmark) and azeperevod-symbol.svg. Originals are preserved in public/assets/brand/. The full SVG replaces the old text lockup in both header and footer, without duplicate lettering; fallback text remains if loading fails. Responsive widths are 185px desktop, 155px medium desktop, 138px phone, 118px narrow phone, and 260px footer. The browser favicon is a small transparent 64px PNG rendered from the supplied symbol to avoid requesting its 1.4MB SVG just for a tab. Keep the proportions and supplied colors. The original artwork files are unusually detailed (about 2.2MB and 1.4MB); do not add repeated inline copies to the page.
 
-The hero flag strip shows the flags and country names without a visible introductory caption in RU, EN, or AZ. The section keeps its localized accessible name. The single ribbon shifts across the page with scroll where supported. Service cards use four cream-based accent tints with a multicolor hover, and the legal scales settle into balance on first view, including on phones. Scroll-linked and entrance motion respect reduced-motion preferences.
+The hero flag strip shows the flags and country names without a visible introductory caption in RU, EN, or AZ. The section keeps its localized accessible name. The ribbon animates in a fixed frame behind the entire page. Keep its position and scale steady when scrolling. Service cards use four cream-based accent tints with a multicolor hover, and the legal scales settle into balance on first view, including on phones. Entrance motion respects reduced-motion preferences.

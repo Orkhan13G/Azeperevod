@@ -123,7 +123,7 @@ main .services-section{padding-top:66px;padding-bottom:72px}
 .contact-section .contact-links svg{color:#7e7754}
 .contact-section .contact-links > a:hover{color:#714d29}
 .contact-section .contact-links > a:focus-visible{outline-color:#866b37}
-.footer{padding-top:36px;background:#faf6ebb8;color:#405853;border-top:1px solid #bcae8d59}
+.footer{padding-top:36px;background:#faf6ebde;color:#405853;border-top:1px solid #bcae8d59}
 .footer-main{padding-bottom:28px;gap:30px;align-items:center}
 .footer .brand-name{color:#284b4b}.footer .brand-name small{color:#8e713d}
 .footer-main p{font-size:16px;line-height:1.7;color:#50615a;max-width:450px}
@@ -161,23 +161,6 @@ main .services-section{padding-top:66px;padding-bottom:72px}
 }
 @media(max-width:360px){.hero .hero-copy h1{font-size:30px}.hero{min-height:600px}.services-grid .service-card{padding:24px}.legal-feature{padding:20px;gap:9px}.legal-feature .legal-art{height:100px}.legal-feature h3{font-size:22px}.payment-logo-sbp{width:80px}.contact-section .contact-links > a,.contact-section .contact-links > span{font-size:18px}.why-grid .why-card{padding:28px 24px}}
 @media(prefers-reduced-motion:reduce){.hero .hero-copy h1 span,.hero .hero-copy h1 strong{animation:none}.legal-feature:hover .justice-balance,.legal-feature:focus-visible .justice-balance,.legal-feature:hover .legal-glint{animation:none}.service-card,.service-card::before,.legal-feature,.legal-feature::after{transition:none}.service-card:hover,.legal-feature:hover{transform:none}}
-/* Shift the original ribbon across the reading area as the document scrolls. */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .page-wave .ribbon-surface {
-      animation: ribbon-across-page linear both;
-      animation-timeline: scroll(root block);
-    }
-    @keyframes ribbon-across-page {
-      from { transform: none; }
-      24% { transform: translateX(-10vw) scale(1.2); }
-      52% { transform: translateX(-18vw) scale(1.38); }
-      76% { transform: translateX(-7vw) scale(1.16); }
-      to { transform: translateX(-20vw) scale(1.45); }
-    }
-  }
-}
-
 /* The first appearance also works for touch visitors who never hover. */
 @media (prefers-reduced-motion: no-preference) {
   .legal-feature.motion-visible:not(:hover):not(:focus-visible) .justice-balance {
