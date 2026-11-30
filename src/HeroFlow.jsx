@@ -2,10 +2,10 @@ import React, {useEffect, useRef, useState} from 'react';
 import countries from './countries.json';
 import './motion.css';
 
-const flagLabels = {
-  ru: 'Флаги стран и территорий',
-  en: 'Country and territory flags',
-  az: 'Ölkə və ərazi bayraqları'
+const copy = {
+  ru: {world:'Мир без языковых границ',note:'Флаги стран и территорий мира. Доступные языки — в разделе цен.',flags:'Флаги стран и территорий'},
+  en: {world:'A world beyond language barriers',note:'Flags of countries and territories. See pricing for available languages.',flags:'Country and territory flags'},
+  az: {world:'Dil sərhədlərini aşan dünya',note:'Ölkə və ərazi bayraqları. Mövcud dillər qiymətlər bölməsindədir.',flags:'Ölkə və ərazi bayraqları'}
 };
 
 // Restore the original deployed WebGL ribbon, including its palette and geometry.
@@ -69,6 +69,7 @@ export function HeroFlow() {
 export function FlagRibbon({lang}) {
   const [inView,setInView]=useState(true);
   const root=useRef(null);
+  const text=copy[lang];
   useEffect(()=>{
     let intersecting=true;
     const sync=()=>setInView(intersecting&&!document.hidden);
@@ -76,8 +77,9 @@ export function FlagRibbon({lang}) {
     document.addEventListener('visibilitychange',sync);
     return()=>{observer.disconnect();document.removeEventListener('visibilitychange',sync)};
   },[]);
-  return <section ref={root} className={`flag-section ${!inView?'flags-paused':''}`} aria-label={flagLabels[lang]}>
-    <div id="flag-viewport" className="flag-viewport">
+  return <section ref={root} className={`flag-section ${!inView?'flags-paused':''}`} aria-label={text.flags}>
+    <div className="container flag-heading"><p>{text.world}</p></div>
+    <div id="flag-viewport" className="flag-viewport" role="region" aria-label={text.flags}>
       <div className="flag-track">{[0,1].map(copyIndex=><ul key={copyIndex} className="flag-group" aria-hidden={copyIndex===1?true:undefined}>{countries.filter(country=>['az','gb','us','ru','de','fr','tr','it','es','cn','jp','ae','kz','ge','br','in'].includes(country.code)).map((country,index)=><li className="flag-item" key={country.code} title={country.labels[lang]||country.name}><img src={`/assets/flags/${country.code}.svg`} alt="" width="48" height="36" loading={index<14&&copyIndex===0?'eager':'lazy'} decoding="async"/><span>{country.labels[lang]||country.name}</span></li>)}</ul>)}</div>
     </div>
   </section>;
