@@ -136,3 +136,9 @@ main .services-section{padding-top:66px;padding-bottom:72px}
 main{background:transparent}
 
 @media(max-width:600px){.price-table td:not(:first-child){white-space:normal}.price-amount,.price-unit{display:block}.price-unit{font-size:11px;line-height:1.5;white-space:nowrap}.price-table th{overflow-wrap:normal;font-size:13px}}
+
+/* Supplied brand lockup: preserve its proportions and avoid duplicate lettering. */
+.header .brand-approved{flex:0 0 auto}.brand-lockup{display:block;object-fit:contain;width:185px;height:auto;max-width:100%}.footer .brand-lockup{width:260px}
+@media(min-width:901px) and (max-width:1100px){.header .brand-lockup{width:155px}}
+@media(max-width:550px){.header .brand-lockup{width:138px}}
+@media(max-width:360px){.header .brand-lockup{width:118px}}

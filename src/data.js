@@ -34,4 +34,4 @@ export const paymentMethods = [
 ];
 
 // Add the supplied logo to public/assets and set this path, e.g. /assets/logo.svg.
-export const brandLogo = null;
+export const brandLogo = '/assets/brand/azeperevod-logo.svg';

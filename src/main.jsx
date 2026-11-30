@@ -25,8 +25,8 @@ const ids=['top','services','about','prices','why','contact'];
 const serviceIcons=[Scale,Globe2,Landmark,BookOpen,Settings,IdCard,HeartPulse,MessageSquare];
 const year=2026;
 
-// Set brandLogo to an approved local asset path in data.js when the logo arrives.
-function Mark(){const [failed,setFailed]=useState(false);return <a href="#top" className="brand" aria-label="Zaur Bayramov — AZEPEREVOD"><span className="brand-logo-slot" aria-hidden="true">{brandLogo&&!failed&&<img src={brandLogo} alt="" onError={()=>setFailed(true)}/>}</span><span className="brand-name">AZEPEREVOD<small>ZAUR BAYRAMOV · BAKU</small></span></a>}
+// The supplied full lockup already contains the symbol and wordmark.
+function Mark(){const [failed,setFailed]=useState(false);return <a href="#top" className="brand brand-approved" aria-label="Zaur Bayramov — AZEPEREVOD">{!failed?<img className="brand-lockup" src={brandLogo} width="1162" height="446" alt="Azeperevod.com" onError={()=>setFailed(true)}/>:<span className="brand-name">AZEPEREVOD<small>ZAUR BAYRAMOV · BAKU</small></span>}</a>}
 function Title({eyebrow,children,light=false}){return <div className={`section-heading ${light?'light':''}`}>{eyebrow&&<span className="overline">{eyebrow}</span>}<h2>{children}</h2></div>}
 function Language(){return <div className="lang-switch" aria-label="Language / Язык / Dil">{labels.map((label,i)=><a key={label} onClick={()=>{document.cookie=`aze_language=${label.toLowerCase()}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`}} href={languageLinks[i]} lang={label.toLowerCase()==='ru'?'ru':label.toLowerCase()} className={(label.toLowerCase()===lang)?'selected':''} aria-current={label.toLowerCase()===lang?'page':undefined}><img src={`/assets/flags/${["ru","gb","az"][i]}.svg`} alt="" width="20" height="15"/><span>{label}</span></a>)}</div>}
 function Header(){const [mobile,setMobile]=useState(false);
