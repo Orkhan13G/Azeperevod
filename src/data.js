@@ -33,4 +33,4 @@ export const paymentMethods = [
  {id:'yoomoney',label:'ЮMoney',src:'/assets/payments/yoomoney.svg',width:138,height:32}
 ];
 
-export const brandLogo = "/assets/brand/azeperevod-symbol.png";
+export const brandLogo = "/assets/brand/azeperevod-wordmark.png";
