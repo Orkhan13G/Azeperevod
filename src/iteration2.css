@@ -146,8 +146,9 @@ html { scroll-padding-top: 0; }
   backdrop-filter: none;
   border-bottom: 0;
 }
-.header .nav a { font-size: clamp(20px, 2.08vw, 30px); white-space: nowrap; }
-.header .nav { gap: clamp(10px, 1.1vw, 18px); }
+.header .nav a { font-size: 16px; font-weight: 600; white-space: nowrap; }
+.header .nav { gap: clamp(12px, 1.6vw, 24px); }
+.header .nav.nav-open { gap: 0; }
 .hero > .flag-section { transform: translateY(-clamp(38px, 4vw, 60px)); }
 .legal-feature, .legal-feature:hover { transform: none; transition: box-shadow .4s ease; }
 .about-body p, .why-card p { text-align: justify; hyphens: auto; }
