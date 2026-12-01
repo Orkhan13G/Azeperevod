@@ -139,7 +139,13 @@ main{background:transparent}
 
 /* Keep the typeface consistent with the hero, including legacy wordmarks and controls. */
 #root :where(*) { font-family: 'Manrope Variable', Arial, sans-serif !important; }
-.header { background: rgb(251 248 241 / 48%); backdrop-filter: blur(5px); }
+html { scroll-padding-top: 0; }
+.header {
+  position: relative;
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom: 0;
+}
 .header .nav a { font-size: clamp(20px, 2.08vw, 30px); white-space: nowrap; }
 .header .nav { gap: clamp(10px, 1.1vw, 18px); }
 .hero > .flag-section { transform: translateY(-clamp(38px, 4vw, 60px)); }
