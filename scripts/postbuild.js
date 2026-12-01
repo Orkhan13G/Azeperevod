@@ -15,7 +15,6 @@ for(const [lang,meta] of Object.entries(entries)){
  const path='/'+lang+'/';
  const dir='dist/'+lang;fs.mkdirSync(dir,{recursive:true});
  const html=base.replace('<html lang="ru">',`<html lang="${lang}">`)
-  .replace(/<title>.*?<\/title>/,`<title>${meta.title}</title>`)
   .replace(/<meta name="description" content="[^"]*"\/>/,`<meta name="description" content="${meta.description}"/>`)
   .replace('href="https://azeperevod.ru/"/><link rel="alternate"',`href="https://azeperevod.ru${path}"/><link rel="alternate"`)
   .replace(/<meta property="og:title" content="[^"]*"\/>/,`<meta property="og:title" content="${meta.title}"/>`)
