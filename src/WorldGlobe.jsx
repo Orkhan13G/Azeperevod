@@ -1,6 +1,5 @@
 import React, {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {geoOrthographic, geoPath, geoContains, geoCentroid, geoDistance} from 'd3-geo';
-import {RotateCcw, ArrowLeft, ArrowRight, Move, ZoomIn, ZoomOut, X} from 'lucide-react';
 import countries from './countries.json';
 import {createEarthTexture} from './EarthTexture';
 import './globe.css';
@@ -14,7 +13,6 @@ const text={
 export default function WorldGlobe({lang}){
  const t=text[lang];
  const canvasRef=useRef(null),tooltipRef=useRef(null),api=useRef(null);
- const [zoom,setZoom]=useState(1);
  const [selected,setSelected]=useState(null),[error,setError]=useState(false);
  const [ready,setReady]=useState(false);
  const [loading,setLoading]=useState(true);
@@ -102,7 +100,7 @@ export default function WorldGlobe({lang}){
    // Zoom into a pinned country instead of pushing it outside the viewport.
    if(pinned&&anchor){angle=-anchor[0];latitude=Math.max(-70,Math.min(70,-anchor[1]))}
   };
-  const repaint=()=>{if(!interactionFrame)interactionFrame=requestAnimationFrame(()=>{interactionFrame=0;setZoom(Math.round(magnification*100)/100);draw()})};
+  const repaint=()=>{if(!interactionFrame)interactionFrame=requestAnimationFrame(()=>{interactionFrame=0;draw()})};
   const distance=()=>{const [a,b]=Array.from(pointers.values());return Math.hypot(a.x-b.x,a.y-b.y)};
   const rebase=()=>{if(pointers.size>=2){pinch={distance:Math.max(1,distance()),zoom:magnification};pinched=true;drag={moved:true}}else if(pointers.size===1){const p=pointers.values().next().value;pinch=null;drag={...p,angle,latitude,moved:pinched}}};
   const down=e=>{
@@ -140,7 +138,7 @@ export default function WorldGlobe({lang}){
   canvas.addEventListener('wheel',wheel,{passive:false});
   const focus=()=>{focused=true;sync()};const blur=()=>{focused=false;sync()};
   const turn=(x,y=0)=>{angle+=x;latitude=Math.max(-70,Math.min(70,latitude+y));choose(null);resumeAt=performance.now()+1800;sync()};
-  const key=e=>{if(e.key==='Enter'){e.preventDefault();const rect=canvas.getBoundingClientRect();pick({clientX:rect.left+size/2,clientY:rect.top+size/2,pointerType:'keyboard'},true);sync();return}if(e.key==='Escape'){e.preventDefault();choose(null);sync();return}if(['+','=','-','_'].includes(e.key)){e.preventDefault();const value=Math.max(1,Math.min(3,magnification+(e.key==='-'||e.key==='_'?-.2:.2)));setZoom(Math.round(value*100)/100);api.current?.zoom(value);return}const keys={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,10],ArrowDown:[0,-10]};if(keys[e.key]){e.preventDefault();turn(...keys[e.key])}};
+  const key=e=>{if(e.key==='Enter'){e.preventDefault();const rect=canvas.getBoundingClientRect();pick({clientX:rect.left+size/2,clientY:rect.top+size/2,pointerType:'keyboard'},true);sync();return}if(e.key==='Escape'){e.preventDefault();choose(null);sync();return}if(['+','=','-','_'].includes(e.key)){e.preventDefault();const value=Math.max(1,Math.min(3,magnification+(e.key==='-'||e.key==='_'?-.2:.2)));applyZoom(value);repaint();return}const keys={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,10],ArrowDown:[0,-10]};if(keys[e.key]){e.preventDefault();turn(...keys[e.key])}};
   const events={pointerdown:down,pointermove:move,pointerup:up,pointercancel:e=>finish(e,true),lostpointercapture:e=>finish(e,true),pointerleave:leave,focus,blur,keydown:key};
   Object.entries(events).forEach(([name,fn])=>canvas.addEventListener(name,fn));
   const ro=new ResizeObserver(resize);ro.observe(canvas);
@@ -152,24 +150,20 @@ export default function WorldGlobe({lang}){
   const prefetch=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){ensureResources();prefetch.disconnect()}},{rootMargin:'700px 0px'});prefetch.observe(canvas);
   const io=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)ensureResources();sync()},{threshold:.02});io.observe(canvas);
   const preference=()=>sync();motion.addEventListener('change',preference);document.addEventListener('visibilitychange',sync);
-  api.current={draw,zoom:value=>{applyZoom(value);repaint()},clear:()=>{choose(null);sync()},turn,reset:()=>{angle=-35;latitude=-18;magnification=1;setZoom(1);choose(null);sync()}};
+  api.current={draw};
 
   resize();
   return()=>{disposed=true;clearTimeout(detailTimer);prefetch.disconnect();canvas.removeEventListener('wheel',wheel);earth?.dispose();cancelAnimationFrame(interactionFrame);controller.abort();cancelAnimationFrame(frame);ro.disconnect();io.disconnect();motion.removeEventListener('change',preference);document.removeEventListener('visibilitychange',sync);Object.entries(events).forEach(([name,fn])=>canvas.removeEventListener(name,fn));api.current=null};
  },[]);
- const changeZoom=delta=>{const value=Math.max(1,Math.min(3,Math.round((zoom+delta)*10)/10));setZoom(value);api.current?.zoom(value)};
- const zoomText=lang==='ru'?['Уменьшить','Увеличить']:lang==='az'?['Kiçilt','Böyüt']:['Zoom out','Zoom in'];
  useLayoutEffect(()=>{api.current?.draw()},[selected,lang]);
- const clearLabel={ru:'Снять выделение страны',en:'Clear country selection',az:'Ölkə seçimini sil'}[lang];
  const loadingText={ru:'Загружаем карту…',en:'Loading the map…',az:'Xəritə yüklənir…'}[lang];
  const selectedName=country?.labels[lang]||selected?.name||'';
  return <section id="world" className="globe-section" aria-labelledby="globe-title"><div className="container globe-layout">
-  <div className="globe-copy"><span className="overline">{t.eyebrow}</span><h2 id="globe-title">{t.title}</h2><p id="globe-hint" className="globe-desktop-hint"><Move size={16}/>{t.hint}</p><p className="globe-touch-hint"><Move size={16}/>{t.mobile}</p></div>
+  <div className="globe-copy"><h2 id="globe-title">{t.title}</h2></div>
   <div className={`globe-playground${ready?' is-ready':''}`}>
-   <img className="globe-poster" src="/assets/globe-poster.png" alt="" aria-hidden="true" loading="lazy" width="520" height="520"/><div className="globe-orbit" aria-hidden="true"/><canvas ref={canvasRef} className="world-globe" tabIndex={0} role="img" aria-label={t.label+' '+({ru:'Enter — выбрать страну в центре; + и − — масштаб; Escape — снять выделение.',en:'Enter selects the center country; + and − zoom; Escape clears selection.',az:'Enter mərkəzdəki ölkəni seçir; + və − miqyası dəyişir; Escape seçimi silir.'}[lang])} aria-describedby={selected?'globe-hint globe-country-label':'globe-hint'} aria-busy={loading}/><div ref={tooltipRef} id="globe-country-label" className="globe-label" role="tooltip" hidden={!selected||error}>{country&&<img src={`/assets/flags/${country.code}.svg`} alt="" width="24" height="18"/>}<span>{selectedName}</span></div><div className="globe-ground" aria-hidden="true"/></div>
+   <img className="globe-poster" src="/assets/globe-poster.png" alt="" aria-hidden="true" loading="lazy" width="520" height="520"/><div className="globe-orbit" aria-hidden="true"/><canvas ref={canvasRef} className="world-globe" tabIndex={0} role="img" aria-label={t.label+' '+({ru:'Enter — выбрать страну в центре; + и − — масштаб; Escape — снять выделение.',en:'Enter selects the center country; + and − zoom; Escape clears selection.',az:'Enter mərkəzdəki ölkəni seçir; + və − miqyası dəyişir; Escape seçimi silir.'}[lang])} aria-describedby={selected?'globe-country-label':undefined} aria-busy={loading}/><div ref={tooltipRef} id="globe-country-label" className="globe-label" role="tooltip" hidden={!selected||error}>{country&&<img src={`/assets/flags/${country.code}.svg`} alt="" width="24" height="18"/>}<span>{selectedName}</span></div><div className="globe-ground" aria-hidden="true"/></div>
   {(error||loading)&&<div className="globe-caption" role="status">{error?t.error:loadingText}</div>}
   <span className="globe-screen-reader" role="status" aria-live="polite">{selectedName}</span>
   <p className="globe-credit">{lang==='ru'?'Изображение Земли: ':lang==='az'?'Yer təsviri: ':'Earth imagery: '}<a href="https://svs.gsfc.nasa.gov/3615/" target="_blank" rel="noopener noreferrer">NASA / Goddard SVS</a></p>
-  <div className="globe-controls"><div className="globe-control-group"><button onClick={()=>changeZoom(-.2)} disabled={zoom<=1} aria-label={zoomText[0]}><ZoomOut size={18}/></button><span className="globe-zoom-value" aria-live="polite">{Math.round(zoom*100)}%</span><button onClick={()=>changeZoom(.2)} disabled={zoom>=3} aria-label={zoomText[1]}><ZoomIn size={18}/></button></div><div className="globe-control-group"><button onClick={()=>api.current?.turn(-18)} aria-label={t.left}><ArrowLeft size={18}/></button><button onClick={()=>api.current?.turn(18)} aria-label={t.right}><ArrowRight size={18}/></button><button onClick={()=>api.current?.reset()} aria-label={t.reset}><RotateCcw size={17}/></button><button onClick={()=>api.current?.clear()} disabled={!selected} aria-label={clearLabel}><X size={18}/></button></div></div>
  </div></section>;
 }

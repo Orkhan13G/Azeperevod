@@ -31,17 +31,17 @@ Object.assign(translations.az, {
 // Approved redesign brief: headings and professional credentials.
 Object.assign(translations.ru, {
  servicesTitle:'Услуги', aboutTitle:'Заур Байрамов, основатель переводческого проекта Azeperevod',
- aboutFacts:['11 лет опыта','LL.M. США','LL.M. МГЮА имени О. Е. Кутафина','Адвокат, член Коллегии адвокатов Азербайджанской Республики'],
+ aboutFacts:['11 лет опыта','LL.M. в г. Чикаго, США (Chicago-Kent College of Law)','LL.M. в г. Москва (МГЮА имени О. Е. Кутафина)','Адвокат, член Коллегии адвокатов Азербайджанской Республики'],
  pricingTitle:'Тарифы', whyTitle:'Почему выбирают меня'
 });
 Object.assign(translations.en, {
  servicesTitle:'Services', aboutTitle:'Zaur Bayramov, founder of the Azeperevod translation project',
- aboutFacts:['11 years of experience','LL.M., USA','LL.M., Kutafin Moscow State Law University','Advocate, member of the Azerbaijan Bar Association'],
+ aboutFacts:['11 years of experience','LL.M. in Chicago, USA (Chicago-Kent College of Law)','LL.M. in Moscow (Kutafin Moscow State Law University)','Advocate, member of the Azerbaijan Bar Association'],
  pricingTitle:'Rates', whyTitle:'Why choose me'
 });
 Object.assign(translations.az, {
  servicesTitle:'Xidmətlər', aboutTitle:'Zaur Bayramov, Azeperevod tərcümə layihəsinin təsisçisi',
- aboutFacts:['11 il təcrübə','LL.M., ABŞ','LL.M., O. Y. Kutafin adına Moskva Dövlət Hüquq Universiteti','Vəkil, Azərbaycan Respublikası Vəkillər Kollegiyasının üzvü'],
+ aboutFacts:['11 il təcrübə','LL.M., Çikaqo, ABŞ (Chicago-Kent College of Law)','LL.M., Moskva (O. Y. Kutafin adına Moskva Dövlət Hüquq Universiteti)','Vəkil, Azərbaycan Respublikası Vəkillər Kollegiyasının üzvü'],
  pricingTitle:'Tariflər', whyTitle:'Niyə məni seçirlər'
 });
 for (const [language, text] of Object.entries(translations)) {
