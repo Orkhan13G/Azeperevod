@@ -146,7 +146,7 @@ html { scroll-padding-top: 0; }
   backdrop-filter: none;
   border-bottom: 0;
 }
-.header .nav a { font-size: 16px; font-weight: 600; white-space: nowrap; }
+.header .nav a { font-size: 17px; font-weight: 600; white-space: nowrap; }
 .header .nav { gap: clamp(12px, 1.6vw, 24px); }
 .header .nav.nav-open { gap: 0; }
 .hero > .flag-section { transform: translateY(-clamp(38px, 4vw, 60px)); }
