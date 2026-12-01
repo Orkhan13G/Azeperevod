@@ -24,3 +24,10 @@ assert.equal((await language(request('/en/'),context('AZ'))).status,200);
 assert.equal((await language(request(),context(undefined))).status,200);
 assert.equal((await language(new Request('https://example.com/',{headers:{'user-agent':'Googlebot'}}),context('US'))).status,200);
 console.log('PASS manual preference, explicit URL, unknown country, crawler');
+
+for (const agent of ['WhatsApp/2.24', 'facebookexternalhit/1.1', 'meta-externalagent/1.1']) {
+ const response = await language(new Request('https://example.com/?share=preview', {headers:{'user-agent':agent}}),context('US'));
+ assert.equal(response.status,200);
+ assert.equal(response.headers.get('location'),null);
+}
+console.log('PASS social previews bypass location redirects');

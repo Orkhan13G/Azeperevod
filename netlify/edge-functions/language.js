@@ -6,7 +6,7 @@ export default async function language(request, context) {
   const cookies = request.headers.get('cookie') || '';
   if (/(?:^|;\s*)aze_language=(ru|en|az)(?:;|$)/.test(cookies)) return context.next();
   // Keep explicit language URLs and search crawlers on the requested page.
-  const bot = /bot|crawler|spider|slurp/i.test(request.headers.get('user-agent') || '');
+  const bot = /bot|crawler|spider|slurp|whatsapp|facebookexternalhit|facebot|meta-externalagent|meta-externalfetcher/i.test(request.headers.get('user-agent') || '');
   if (bot) return context.next();
   const country = context.geo?.country?.code;
   if (!country) return context.next();

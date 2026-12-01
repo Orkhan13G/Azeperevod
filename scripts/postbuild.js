@@ -16,9 +16,9 @@ for(const [lang,meta] of Object.entries(entries)){
  const dir='dist/'+lang;fs.mkdirSync(dir,{recursive:true});
  const html=base.replace('<html lang="ru">',`<html lang="${lang}">`)
   .replace(/<meta name="description" content="[^"]*"\/>/,`<meta name="description" content="${meta.description}"/>`)
-  .replace('href="https://azeperevod.ru/"/><link rel="alternate"',`href="https://azeperevod.ru${path}"/><link rel="alternate"`)
+  .replace('href="https://azeperevod.netlify.app/"/><link rel="alternate"',`href="https://azeperevod.netlify.app${path}"/><link rel="alternate"`)
   .replace(/<meta property="og:description" content="[^"]*"\/>/,`<meta property="og:description" content="${meta.description}"/>`)
-  .replace(/<meta property="og:url" content="[^"]*"\/>/,`<meta property="og:url" content="https://azeperevod.ru${path}"/>`);
+  .replace(/<meta property="og:url" content="[^"]*"\/>/,`<meta property="og:url" content="https://azeperevod.netlify.app${path}"/>`);
  fs.writeFileSync(dir+'/index.html',html);
 }
 console.log('Generated SEO language pages: /, /en/, /az/');
