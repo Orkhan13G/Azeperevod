@@ -99,3 +99,13 @@ The second iteration passed builds/content checks, layouts in all three language
 During this session Chromium was driven with Playwright in a headless environment; temporary test scripts/screenshots lived under `/workspace/work/scripts` and `/workspace/work`. Those paths and the runtime Playwright import are environment-specific, not repository dependencies. Recreate equivalent checks with available browser tooling rather than assuming these scratch files persist. Useful flags in that environment were `--no-sandbox --enable-unsafe-swiftshader --use-angle=swiftshader`; certificate bypass was needed only for the environment's proxy, never as a production site setting. Some injected `about:srcdoc` frames emitted unrelated CSP console messages; inspect origin/source before classifying errors and never broadly suppress application errors.
 
 This document is the portable memory. Keep it current when the owner approves a material change; distinguish approved choices, experimental ideas and pending inputs.
+
+## December 9 final revisions
+- Language order AZ, EN, RU. Desktop navigation uses a second header row at 40px, mobile menu 26px. Logos enlarged by approximately 1.5 times.
+- Local Noto Sans variable glyphs cover Ə/ə missing from Manrope. AZ hero weight is 700.
+- Raised flag strip without captions, Greece replaces Turkey, UAE removed with Brazil retained once.
+- Dark green/gold service icons, larger desktop portrait column, About CTA removed.
+- Owner-supplied RU paragraph and experience text, EN/AZ legal credentials and rate footnotes applied. Surcharges retain amounts and use the requested labels.
+- Contact destination is in the footer, with WhatsApp phone link, bold email, city, centered socials and legal links. Green divider removed. Basic service terms are localized.
+- Floating top link appears after the header leaves view. Original ribbon and globe rendering preserved.
+- Pending actual uploads: new wide portrait and transparent Sber SVG. Only an inline Sber raster preview was received in this request.

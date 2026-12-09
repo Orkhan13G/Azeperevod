@@ -55,3 +55,53 @@ for (const [language, text] of Object.entries(translations)) {
 translations.ru.nav[3]='Тарифы';
 translations.en.nav[3]='Rates';
 translations.az.nav[3]='Tariflər';
+
+// Final owner-supplied copy and service terms.
+Object.assign(translations.ru, {
+  "extraRate": "+50% к цене",
+  "termsTitle": "Условия использования",
+  "termsBody": "Информация на сайте описывает услуги Azeperevod. Объём работ, стоимость, сроки и порядок передачи документов согласовываются с заказчиком до начала работы. Для обсуждения заказа свяжитесь с Зауром Байрамовым по указанным контактам.",
+  "aboutText": "Приветствую вас! Меня зовут Заур Байрамов. Я основатель переводческого проекта Azeperevod, который объединяет опытных переводчиков и специалистов, помогая бизнесу и частным клиентам преодолевать языковые барьеры.\n\n11 лет я занимаюсь профессиональными переводами, координирую проекты любой сложности и выстраиваю эффективную работу с проверенными лингвистами. За это время налажено долгосрочное партнёрство с десятками переводческих бюро и агентств из стран СНГ, Европы и других регионов мира. В основе моей работы — точность, внимание к деталям, ответственное отношение к каждому заказу и строгое соблюдение сроков.\n\nМоё дополнительное преимущество — профессиональный юридический опыт. Я получил юридическое образование в Бакинском государственном университете, окончил магистратуру Московского государственного юридического университета имени О. Е. Кутафина и получил степень магистра права (LL.M.) в Чикаго, США. Я являюсь членом Коллегии адвокатов Азербайджанской Республики и работаю ведущим юристом в сфере бизнес-авиации.\n\nСочетание переводческого опыта, юридических знаний и навыков управления проектами позволяет мне уделять особое внимание терминологии, смысловой точности и качеству оформления документов. Я лично заинтересован в том, чтобы каждый проект был организован грамотно, а результат соответствовал ожиданиям заказчика.\n\nAzeperevod — это персональная ответственность за результат, проверенная команда и профессиональный подход к каждому тексту.",
+  "why": [
+    "Глубокое понимание специфики переводческой отрасли, отлаженные рабочие процессы и грамотная организация проектов для безупречного качества результата.",
+    "Юридическое образование и адвокатский статус позволяют мне профессионально работать со специализированной документацией, уделяя особое внимание терминологии и точности передачи смысла договоров, уставов и судебных решений.",
+    "Готовый перевод сохраняет структуру оригинала: таблицы, списки, абзацы и оформление документа.",
+    "Я работаю с проверенными лингвистами и лично координирую проекты. Это позволяет организовывать работу над большими объёмами документов, соблюдать согласованные сроки и по возможности сдавать готовые материалы раньше установленного дедлайна."
+  ]
+});
+Object.assign(translations.en, {
+  "extraRate": "+50% to the price",
+  "handwritten": "Handwritten text",
+  "urgent": "Urgent order",
+  "pageRule": "Standard page — 1,800 characters with spaces",
+  "pricingIntro": "Translation rates depend on the language pair and direction. Prices are listed per standard page.",
+  "termsTitle": "Terms of Use",
+  "termsBody": "This website describes Azeperevod services. The scope of work, price, deadlines and document transfer arrangements are agreed with the client before work begins. Contact Zaur Bayramov using the listed contact details to discuss an order.",
+  "aboutFacts": [
+    "11 years of experience",
+    "LL.M. in Chicago, USA (Chicago-Kent College of Law)",
+    "LL.M. in Moscow, Russia (Kutafin Moscow State Law University)",
+    "Attorney-at-Law, Member of the Azerbaijani Bar Association",
+    "Lead Legal Counsel in business aviation"
+  ],
+  "aboutText": "Welcome! My name is Zaur Bayramov. I founded Azeperevod, a translation project bringing together experienced translators and specialists to help businesses and individuals overcome language barriers.\n\nFor 11 years, I have worked in professional translation, established effective relationships with translators and coordinated projects of varying complexity. We have built long-term relationships with dozens of translation bureaus and agencies across the CIS, Europe and other regions. Accuracy, attention to detail, responsibility and meeting agreed deadlines are central to our work.\n\nMy legal background provides an additional advantage. I studied law at Baku State University. My qualifications include an LL.M. in Chicago, USA (Chicago-Kent College of Law), and an LL.M. in Moscow, Russia (Kutafin Moscow State Law University). I am an Attorney-at-Law, Member of the Azerbaijani Bar Association, and work as Lead Legal Counsel in business aviation.\n\nMy combination of translation experience, legal knowledge and project management helps me focus on terminology, accuracy of meaning and document presentation. I take a personal interest in organizing each project effectively and ensuring that the result meets the client's expectations.\n\nAzeperevod stands for personal responsibility for results, a trusted team and a professional approach to every text."
+});
+Object.assign(translations.az, {
+  "heroA": "Şirkətlər və fərdi müştərilər üçün",
+  "heroB": "peşəkar sənəd tərcüməsi",
+  "extraRate": "Qiymətə +50%",
+  "handwritten": "Əlyazma mətni",
+  "urgent": "Təcili sifariş",
+  "pageRule": "Şərti səhifə — boşluqlarla birlikdə 1800 işarə",
+  "pricingIntro": "Tərcümənin dəyəri dildən və istiqamətdən asılıdır. Qiymətlər bir şərti səhifə üçün göstərilib.",
+  "termsTitle": "İstifadə şərtləri",
+  "termsBody": "Bu saytda Azeperevod xidmətləri təsvir olunur. İşin həcmi, qiyməti, müddəti və sənədlərin ötürülmə qaydası işə başlamazdan əvvəl müştəri ilə razılaşdırılır. Sifarişi müzakirə etmək üçün göstərilən əlaqə vasitələri ilə Zaur Bayramova müraciət edin.",
+  "aboutFacts": [
+    "11 il təcrübə",
+    "Çikaqo şəhərində (ABŞ) LL.M. dərəcəsi (Chicago-Kent College of Law)",
+    "Moskva şəhərində LL.M. dərəcəsi (O. E. Kutafin adına Moskva Dövlət Hüquq Universiteti — MGYuA)",
+    "Azərbaycan Respublikası Vəkillər Kollegiyasının üzvü, vəkil",
+    "Biznes aviasiyası sahəsində aparıcı hüquqşünas"
+  ],
+  "aboutText": "Salam! Mənim adım Zaur Bayramovdur. Mən bizneslərə və fərdi müştərilərə dil maneələrini aşmağa kömək edən təcrübəli tərcüməçi və mütəxəssisləri birləşdirən Azeperevod tərcümə layihəsinin təsisçisiyəm.\n\n11 ildir ki, peşəkar tərcümə ilə məşğulam, tərcüməçilərlə səmərəli əməkdaşlıq qurur və müxtəlif mürəkkəblikdə layihələri əlaqələndirirəm. Bu müddətdə MDB, Avropa və digər regionlardan onlarla tərcümə bürosu və agentliyi ilə uzunmüddətli əməkdaşlıq yaratmışıq. Dəqiqlik, detallara diqqət, məsuliyyət və razılaşdırılmış müddətlərə riayət bizim işimizin əsasını təşkil edir.\n\nƏlavə üstünlüyüm peşəkar hüquq təcrübəmdir. Bakı Dövlət Universitetində hüquq təhsili almışam. Təhsilimi Çikaqo şəhərində (ABŞ) LL.M. dərəcəsi (Chicago-Kent College of Law) və Moskva şəhərində LL.M. dərəcəsi (O. E. Kutafin adına Moskva Dövlət Hüquq Universiteti — MGYuA) ilə davam etdirmişəm. Azərbaycan Respublikası Vəkillər Kollegiyasının üzvü, vəkil və biznes aviasiyası sahəsində aparıcı hüquqşünas kimi fəaliyyət göstərirəm.\n\nTərcümə təcrübəsi, hüquqi biliklər və layihə idarəetməsi mənə terminologiyaya, məna dəqiqliyinə və sənədlərin tərtibat keyfiyyətinə xüsusi diqqət yetirməyə imkan verir. Hər layihənin düzgün təşkil edilməsində və nəticənin müştərinin gözləntilərinə uyğun olmasında şəxsən maraqlıyam.\n\nAzeperevod — nəticəyə şəxsi məsuliyyət, etibarlı komanda və hər mətnə peşəkar yanaşmadır."
+});
