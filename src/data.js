@@ -25,7 +25,7 @@ export const prices = [
 // Payment methods confirmed in the October 2026 brief.
 // Confirm that each payment method is available for the customer before invoicing.
 export const paymentMethods = [
- {id:'sber',label:'Сбер',src:'/assets/payments/sber.jpg',width:132,height:37},
+ {id:'sber',label:'Сбер',src:'/assets/payments/sber-transparent.png',width:132,height:37},
  {id:'sbp',label:'СБП',src:'/assets/payments/sbp.svg',width:108,height:48},
  {id:'mastercard',label:'Mastercard',src:'/assets/payments/mastercard.svg',width:65,height:44},
  {id:'visa',label:'Visa',src:'/assets/payments/visa.svg',width:88,height:32},

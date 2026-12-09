@@ -101,13 +101,15 @@ During this session Chromium was driven with Playwright in a headless environmen
 This document is the portable memory. Keep it current when the owner approves a material change; distinguish approved choices, experimental ideas and pending inputs.
 
 ## December 9 final revisions
-- Language order AZ, EN, RU. Desktop navigation stays on one row at 20px (18px on narrow desktops); mobile menu uses 20px. The oversized 40px second-row navigation was reverted after screenshot review. Logos enlarged by approximately 1.5 times.
+- Language order AZ, EN, RU. Desktop navigation is centered on the viewport with equal grid side columns, stays on one row, and scales from 20px on narrow desktops to 28px; mobile menu uses 20px. The oversized 40px second-row navigation was reverted after screenshot review. Logos enlarged by approximately 1.5 times.
 - Local Noto Sans variable glyphs cover Ə/ə missing from Manrope. AZ hero weight is 700.
 - Raised flag strip without captions, Greece replaces Turkey, UAE removed with Brazil retained once.
 - Dark green/gold service icons, larger desktop portrait column, About CTA removed.
 - Owner-supplied RU paragraph and experience text, EN/AZ legal credentials and rate footnotes applied. Surcharges retain amounts and use the requested labels.
 - Contact destination is in the footer, with WhatsApp phone link, bold email, city, centered socials and legal links. Green divider removed. Basic service terms are localized.
 - Floating top link appears after the header leaves view. Original ribbon and globe rendering preserved.
-- Pending actual uploads: new wide portrait and transparent Sber SVG. Only an inline Sber raster preview was received in this request.
+- Pending actual upload: new wide portrait. Sber now uses sber-transparent.png with actual alpha transparency, made by removing the background from the supplied raster; it is not a vector asset.
 
-- Screenshot regression fixes: bounded hero spacing/type for short laptops; no payment divider; Sber raster background visually neutralized with brightness/multiply pending the actual transparent SVG. Hide the broken Netlify CDP preview iframe, which covered the page with a blank panel.
+- Screenshot regression fixes: bounded hero spacing/type for short laptops; no payment divider; Sber uses a transparent PNG with no brightness/blend CSS workaround. Hide the broken Netlify CDP preview iframe, which covered the page with a blank panel.
+
+- Owner follow-up: restore breathing room above the hero heading (108px at 900px height, 64px on short laptops, 56px on phones); keep the navigation centered, larger and on the same header row.

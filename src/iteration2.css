@@ -250,7 +250,7 @@ html[lang="az"] .hero .hero-copy h1 strong { font-weight: 700; }
 /* Keep the first screen within ordinary laptop and phone viewports. */
 .hero {
  min-height: 0;
- padding: clamp(28px, 5vh, 60px) 0 28px;
+ padding: clamp(80px, 12vh, 140px) 0 40px;
  gap: clamp(30px, 5vh, 50px);
 }
 .hero > .hero-inner { flex: none; }
@@ -260,19 +260,40 @@ html[lang="az"] .hero .hero-copy h1 strong { font-weight: 700; }
 }
 .hero .flag-section { margin: 0; }
 .payment-section { border-top: 0; }
-.payment-logo-sber { filter: brightness(1.05); mix-blend-mode: multiply; }
+
 @media(max-width:1100px) and (min-width:901px) {
  .header .header-in { gap:12px; }
  .header .brand-wordmark { width:160px; }
  .header .nav a { font-size:18px; }
 }
 @media(max-width:550px) {
- .hero { padding:32px 0 24px; gap:32px; }
+ .hero { padding:56px 0 32px; gap:32px; }
  .hero .hero-copy h1 { font-size:clamp(30px,8.5vw,44px); }
 }
 @media(max-height:700px) and (min-width:901px) {
- .hero { padding-top:20px; gap:24px; }
+ .hero { padding-top:64px; gap:32px; }
  .hero .hero-copy h1 { font-size:clamp(40px,4.6vw,64px); }
 }
 /* The preview toolbar's blocked iframe otherwise covers the page with a blank panel. */
 iframe[src^="https://app.netlify.com/cdp/"] { visibility: hidden !important; pointer-events: none !important; }
+
+/* Equal side columns center the menu on the page, not the remaining space. */
+@media(min-width:901px) {
+ .header .header-in { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); width:calc(100% - 48px); max-width:1800px; gap:20px; }
+ .header .brand { min-width:0; justify-self:start; max-width:100%; }
+ .header .brand-wordmark { width:249px; max-width:100%; }
+ .header .header-right { justify-self:end; margin-left:0; }
+ .header .nav { flex-wrap:nowrap; gap:clamp(12px,1.4vw,24px); }
+ .header .nav a { font-size:clamp(20px,1.95vw,28px); }
+}
+@media(min-width:901px) and (max-width:1100px) {
+ .header .header-in { width:calc(100% - 32px); gap:12px; }
+ .header .nav { gap:10px; }
+ .header .nav a { font-size:20px; }
+ .header .lang-switch a { min-width:36px; padding:5px 3px; }
+ .header .lang-switch a img { width:20px; min-width:20px; }
+}
+@media(min-width:901px) and (max-width:980px) {
+ .header .lang-switch a { flex-direction:column; gap:2px; min-width:30px; padding:3px; }
+ .header .lang-switch a span { font-size:10px; }
+}
