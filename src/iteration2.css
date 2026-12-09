@@ -275,4 +275,4 @@ html[lang="az"] .hero .hero-copy h1 strong { font-weight: 700; }
  .hero .hero-copy h1 { font-size:clamp(40px,4.6vw,64px); }
 }
 /* The preview toolbar's blocked iframe otherwise covers the page with a blank panel. */
-iframe[src^="https://app.netlify.com/cdp/"] { display: none !important; }
+iframe[src^="https://app.netlify.com/cdp/"] { visibility: hidden !important; pointer-events: none !important; }
