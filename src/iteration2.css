@@ -138,7 +138,7 @@ main{background:transparent}
 @media(max-width:600px){.price-table td:not(:first-child){white-space:normal}.price-amount,.price-unit{display:block}.price-unit{font-size:11px;line-height:1.5;white-space:nowrap}.price-table th{overflow-wrap:normal;font-size:13px}}
 
 /* Keep the typeface consistent with the hero, including legacy wordmarks and controls. */
-#root :where(*) { font-family: 'Manrope Variable', Arial, sans-serif !important; }
+#root :where(*) { font-family: 'Manrope Variable', 'Azeperevod Schwa', Arial, sans-serif !important; }
 html { scroll-padding-top: 0; }
 .header {
   position: relative;
@@ -237,7 +237,7 @@ html[lang="az"] .hero .hero-copy h1 strong { font-weight: 700; }
 
 /* Manrope lacks the Azerbaijani schwa; provide a local variable-weight glyph. */
 @font-face {
- font-family: 'Manrope Variable';
+ font-family: 'Azeperevod Schwa';
  font-style: normal;
  font-weight: 100 900;
  font-display: swap;
