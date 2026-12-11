@@ -121,3 +121,5 @@ This document is the portable memory. Keep it current when the owner approves a 
 - Updated to the latest supplied Vertero screenshot: logo and contact details adjacent at left, legal controls in the lower middle, social icons above right-aligned copyright at right. Keep warm brand colors and existing actual contact/social destinations. Responsive tablet grid and single-column phone order. No separator stripe or logo tagline.
 
 - December 11 portrait: exact supplied 1280×1280 JPEG from WhatsApp ZIP installed as zaur-20261211.jpg (square source, no artificial landscape crop). Desktop portrait column widened about 22%; existing phone image width retained.
+
+- Footer corrected from live Vertero DOM/CSS measurements: 1200px max-width, 12 columns, 60px outer padding; logo/contact/social spans 2/4/6 above email/legal/copyright spans 2/4/4 with a two-column offset. Email shares the lower baseline. Breakpoints 1024px and 640px; tablet/social and mobile/footer are centered. Privacy and cookies share one control with both texts preserved. Brand colors and actual social destinations retained.
