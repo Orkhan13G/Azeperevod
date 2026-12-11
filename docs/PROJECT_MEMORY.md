@@ -116,3 +116,6 @@ This document is the portable memory. Keep it current when the owner approves a 
 
 ## December 11 hero spacing
 - Keep the first screen as a full-height composition below the header. Center its content vertically with responsive padding, 48–88px between headline and flags, and ample bottom inset so flags are raised without crowding the headline. Services begins after the first screen. Navigation, type scale, and animation are unchanged.
+
+## December 11 footer reference
+- Updated to the latest supplied Vertero screenshot: logo and contact details adjacent at left, legal controls in the lower middle, social icons above right-aligned copyright at right. Keep warm brand colors and existing actual contact/social destinations. Responsive tablet grid and single-column phone order. No separator stripe or logo tagline.

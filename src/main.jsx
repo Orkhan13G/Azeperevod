@@ -84,16 +84,14 @@ function Footer(){
  const accessTitle=lang==='ru'?'Доступность сайта':lang==='az'?'Saytın əlçatanlığı':'Website accessibility';
  const accessText=lang==='ru'?'Мы стремимся сделать сайт удобным для всех посетителей, в том числе для пользователей клавиатуры и вспомогательных технологий. Мы учитываем рекомендации WCAG 2.2, но полная проверка соответствия пока не проведена. Если вы обнаружили проблему доступности, напишите на info@azeperevod.ru с описанием страницы и проблемы. Мы постараемся предложить доступный способ получения информации.':lang==='az'?'Saytın bütün ziyarətçilər üçün rahat olmasına çalışırıq. WCAG 2.2 tövsiyələrini nəzərə alırıq, lakin tam uyğunluq yoxlaması hələ aparılmayıb. Əlçatanlıq problemi barədə info@azeperevod.ru ünvanına yazın.':'We aim to make this website usable by everyone, including keyboard and assistive-technology users. We follow WCAG 2.2 guidance where possible, but a full accessibility assessment has not yet been completed. Please report accessibility barriers to info@azeperevod.ru; we will try to offer an accessible alternative.';
  return <><footer id="footer" className="footer"><span id="contact" className="contact-anchor"/>
-  <div className="container footer-identity">
-   <Mark/>
+  <div className="container footer-layout">
+   <div className="footer-logo"><Mark/></div>
    <div className="footer-address">
     <address>{city}<br/><a href={'https://wa.me/'+contact.phone.replace(/\D/g,'')} target="_blank" rel="noopener noreferrer">{contact.phoneLabel}</a><br/><a className="footer-email" href={'mailto:'+contact.email}>{contact.email}</a></address>
    </div>
-  </div>
-  <div className="container footer-meta">
    <nav className="footer-socials" aria-label={lang==='ru'?'Социальные сети':lang==='az'?'Sosial şəbəkələr':'Social media'}>{contact.social.map(social=><a key={social.label} href={social.url} target="_blank" rel="noopener noreferrer" aria-label={social.label}>{social.label==='LinkedIn'?<Linkedin size={22}/>:social.label==='Facebook'?<Facebook size={22}/>:<img src="/assets/vk.svg" width="24" height="24" alt=""/>}</a>)}</nav>
    <div className="footer-policies"><button onClick={()=>setTermsOpen(true)}>{t.termsTitle}</button><button onClick={()=>setPrivacy(true)}>{t.privacy}</button><button onClick={()=>setCookieOpen(true)}>{t.cookieTitle}</button><button onClick={()=>setAccessOpen(true)}>{lang==='ru'?'Доступность':lang==='az'?'Əlçatanlıq':'Accessibility'}</button></div>
-   <small>© {year} {contact.name} / {city} / {t.rights}</small>
+   <small className="footer-copyright">© {year} {contact.name}. {t.rights}</small>
   </div>
  </footer>{opened&&<div className="modal-back" onMouseDown={e=>{if(e.target===e.currentTarget)close()}}><div ref={dialogRef} className="modal" role="dialog" aria-modal="true" aria-labelledby="site-dialog-title"><button className="modal-close" onClick={close} aria-label={t.close}><X size={20}/></button><h2 id="site-dialog-title">{termsOpen?t.termsTitle:accessOpen?accessTitle:privacy?t.privacyTitle:t.cookieTitle}</h2><div className="policy-copy">{(termsOpen?t.termsBody:accessOpen?accessText:privacy?t.privacyBody:t.cookieText).split("\n\n").map((paragraph,i)=><p key={i}>{paragraph}</p>)}</div></div></div>}</>
 }
