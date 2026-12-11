@@ -108,7 +108,7 @@ This document is the portable memory. Keep it current when the owner approves a 
 - Owner-supplied RU paragraph and experience text, EN/AZ legal credentials and rate footnotes applied. Surcharges retain amounts and use the requested labels.
 - Contact destination is in the footer, with WhatsApp phone link, bold email, city, centered socials and legal links. Green divider removed. Basic service terms are localized.
 - Floating top link appears after the header leaves view. Original ribbon and globe rendering preserved.
-- Pending actual upload: new wide portrait. Sber now uses sber-transparent.png with actual alpha transparency, made by removing the background from the supplied raster; it is not a vector asset.
+- The December 11 uploaded portrait is installed. Sber now uses sber-transparent.png with actual alpha transparency, made by removing the background from the supplied raster; it is not a vector asset.
 
 - Screenshot regression fixes: bounded hero spacing/type for short laptops; no payment divider; Sber uses a transparent PNG with no brightness/blend CSS workaround. Hide the broken Netlify CDP preview iframe, which covered the page with a blank panel.
 
@@ -119,3 +119,5 @@ This document is the portable memory. Keep it current when the owner approves a 
 
 ## December 11 footer reference
 - Updated to the latest supplied Vertero screenshot: logo and contact details adjacent at left, legal controls in the lower middle, social icons above right-aligned copyright at right. Keep warm brand colors and existing actual contact/social destinations. Responsive tablet grid and single-column phone order. No separator stripe or logo tagline.
+
+- December 11 portrait: exact supplied 1280×1280 JPEG from WhatsApp ZIP installed as zaur-20261211.jpg (square source, no artificial landscape crop). Desktop portrait column widened about 22%; existing phone image width retained.
