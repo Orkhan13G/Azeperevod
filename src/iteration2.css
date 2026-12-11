@@ -247,11 +247,12 @@ html[lang="az"] .hero .hero-copy h1 strong { font-weight: 700; }
 }
 .payment-section { border-bottom: 0; }
 
-/* Keep the first screen within ordinary laptop and phone viewports. */
+/* Give the opening composition a full screen and a comfortable flag inset. */
 .hero {
- min-height: 0;
- padding: clamp(80px, 12vh, 140px) 0 40px;
- gap: clamp(30px, 5vh, 50px);
+ min-height: calc(100svh - 100px);
+ justify-content: center;
+ padding: clamp(64px, 10vh, 110px) 0 clamp(72px, 10vh, 110px);
+ gap: clamp(56px, 8vh, 88px);
 }
 .hero > .hero-inner { flex: none; }
 .hero .hero-copy h1 {
@@ -267,11 +268,11 @@ html[lang="az"] .hero .hero-copy h1 strong { font-weight: 700; }
  .header .nav a { font-size:18px; }
 }
 @media(max-width:550px) {
- .hero { padding:56px 0 32px; gap:32px; }
+ .hero { min-height:calc(100svh - 86px); padding:56px 0 80px; gap:48px; }
  .hero .hero-copy h1 { font-size:clamp(30px,8.5vw,44px); }
 }
 @media(max-height:700px) and (min-width:901px) {
- .hero { padding-top:64px; gap:32px; }
+ .hero { padding-top:56px; padding-bottom:72px; gap:48px; }
  .hero .hero-copy h1 { font-size:clamp(40px,4.6vw,64px); }
 }
 /* The preview toolbar's blocked iframe otherwise covers the page with a blank panel. */

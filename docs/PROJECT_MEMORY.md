@@ -113,3 +113,6 @@ This document is the portable memory. Keep it current when the owner approves a 
 - Screenshot regression fixes: bounded hero spacing/type for short laptops; no payment divider; Sber uses a transparent PNG with no brightness/blend CSS workaround. Hide the broken Netlify CDP preview iframe, which covered the page with a blank panel.
 
 - Owner follow-up: restore breathing room above the hero heading (108px at 900px height, 64px on short laptops, 56px on phones); keep the navigation centered, larger and on the same header row.
+
+## December 11 hero spacing
+- Keep the first screen as a full-height composition below the header. Center its content vertically with responsive padding, 48–88px between headline and flags, and ample bottom inset so flags are raised without crowding the headline. Services begins after the first screen. Navigation, type scale, and animation are unchanged.
