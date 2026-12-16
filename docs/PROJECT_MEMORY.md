@@ -125,4 +125,6 @@ This document is the portable memory. Keep it current when the owner approves a 
 - Footer corrected from live Vertero DOM/CSS measurements: 1200px max-width, 12 columns, 60px outer padding; logo/contact/social spans 2/4/6 above email/legal/copyright spans 2/4/4 with a two-column offset. Email shares the lower baseline. Breakpoints 1024px and 640px; tablet/social and mobile/footer are centered. Privacy and cookies share one control with both texts preserved. Brand colors and actual social destinations retained.
 
 ## Owner handoff
-See HANDOFF-RU.md. The development-only editor exports src/edits.json for string overrides and an optional 15–18 PNG strip package. src/flags.json defines order. The strip uses all 16 supplied Drive PNGs, with transparent margins trimmed by the editor. Language controls keep their SVGs. Check the Netlify production branch in settings because past pushes updated the preview only.
+See HANDOFF-RU.md. The browser-only editor (also built at /editor.html, with language aliases, no server writes) exports src/edits.json for string overrides and an optional 15–18 PNG strip package. src/flags.json defines order. The strip uses all 16 supplied Drive PNGs, with transparent margins trimmed by the editor. Language controls keep their SVGs. Check the Netlify production branch in settings because past pushes updated the preview only.
+
+Netlify serves /ru and /ru/ via the Russian index. The 404 page uses /404.css because inline styles are blocked.
