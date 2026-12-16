@@ -1,47 +1,66 @@
 [
   {
-    "code": "az"
+    "code": "az",
+    "src": "/assets/strip/az.png"
   },
   {
-    "code": "gb"
+    "code": "gb",
+    "src": "/assets/strip/gb.png"
   },
   {
-    "code": "us"
+    "code": "us",
+    "src": "/assets/strip/us.png"
   },
   {
-    "code": "de"
+    "code": "de",
+    "src": "/assets/strip/de.png"
   },
   {
-    "code": "fr"
+    "code": "fr",
+    "src": "/assets/strip/fr.png"
   },
   {
-    "code": "it"
+    "code": "it",
+    "src": "/assets/strip/it.png"
   },
   {
-    "code": "ru"
+    "code": "ru",
+    "src": "/assets/strip/ru.png"
   },
   {
-    "code": "es"
+    "code": "es",
+    "src": "/assets/strip/es.png"
   },
   {
-    "code": "jp"
+    "code": "jp",
+    "src": "/assets/strip/jp.png"
   },
   {
-    "code": "br"
+    "code": "br",
+    "src": "/assets/strip/br.png"
   },
   {
-    "code": "cn"
+    "code": "cn",
+    "src": "/assets/strip/cn.png"
   },
   {
-    "code": "in"
+    "code": "ge",
+    "src": "/assets/strip/ge.png"
   },
   {
-    "code": "ge"
+    "code": "kz",
+    "src": "/assets/strip/kz.png"
   },
   {
-    "code": "gr"
+    "code": "gr",
+    "src": "/assets/strip/gr.png"
   },
   {
-    "code": "kz"
+    "code": "kr",
+    "src": "/assets/strip/kr.png"
+  },
+  {
+    "code": "ae",
+    "src": "/assets/strip/ae.png"
   }
 ]

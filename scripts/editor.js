@@ -60,7 +60,7 @@ el('files').onchange = async event => {
         for (const bytes of Object.values(entries)) images.push(new Blob([bytes],{type:'image/png'}));
       } else images.push(file);
     }
-    if (images.length !== 18) throw Error('Нужно 18 отдельных PNG. Найдено ' + images.length);
+    if (images.length < 15 || images.length > 18) throw Error('Нужно от 15 до 18 PNG. Найдено ' + images.length);
     for (const file of images) {
       const bitmap = await createImageBitmap(file);
       const canvas = document.createElement('canvas');
@@ -73,7 +73,21 @@ el('files').onchange = async event => {
       bitmap.close();
       const row = document.createElement('div');
       const img = new Image(100,75);
-      img.src = canvas.toDataURL();
+      // Fit the visible artwork, ignoring transparent padding around the flag.
+      const {width:w,height:h} = canvas;
+      const pixels = ctx.getImageData(0,0,w,h).data;
+      let left=w, top=h, right=-1, bottom=-1;
+      for (let y=0;y<h;y++) for (let x=0;x<w;x++) {
+        if (pixels[(y*w+x)*4+3] < 16) continue;
+        left=Math.min(left,x); right=Math.max(right,x);
+        top=Math.min(top,y); bottom=Math.max(bottom,y);
+      }
+      if (right < 0) throw Error('Пустое изображение');
+      const fitted = document.createElement('canvas');
+      fitted.width = right-left+1;
+      fitted.height = bottom-top+1;
+      fitted.getContext('2d').drawImage(canvas,-left,-top);
+      img.src = fitted.toDataURL();
       const select = document.createElement('select');
       select.append(new Option('Выберите страну',''),...options.map(o=>o.cloneNode(true)));
       row.append(img,select);
@@ -88,7 +102,7 @@ el('files').onchange = async event => {
       }
       rows.append(row);
     }
-    status.textContent = 'Проверьте все 18 стран перед скачиванием.';
+    status.textContent = 'Проверьте все страны перед скачиванием.';
     exportButton.disabled = false;
   } catch (error) { status.textContent = error.message; }
   finally { picker.disabled = false; picker.value = ''; }
@@ -99,7 +113,7 @@ exportButton.onclick = () => {
   for (const row of rows.children) {
     const code = row.querySelector('select').value;
     if (!code || flags.some(f=>f.code===code)) {
-      status.textContent = 'Выберите 18 разных стран.';
+      status.textContent = 'Укажите разные страны для всех флагов.';
       row.querySelector('select').focus();
       return;
     }
