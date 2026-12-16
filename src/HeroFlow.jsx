@@ -1,5 +1,11 @@
 import React, {useEffect, useRef, useState} from 'react';
 import countries from './countries.json';
+import flags from './flags.json';
+
+const strip = flags.map(({code, src}) => ({
+  ...countries.find(country => country.code === code),
+  src: src || '/assets/flags/' + code + '.svg'
+}));
 import './motion.css';
 
 const copy = {
@@ -79,7 +85,7 @@ export function FlagRibbon({lang}) {
   },[]);
   return <section ref={root} className={`flag-section ${!inView?'flags-paused':''}`} aria-label={text.flags}>
     <div id="flag-viewport" className="flag-viewport" role="region" aria-label={text.flags}>
-      <div className="flag-track">{[0,1].map(copyIndex=><ul key={copyIndex} className="flag-group" aria-hidden={copyIndex===1?true:undefined}>{countries.filter(country=>['az','gb','us','ru','de','fr','gr','it','es','cn','jp','kz','ge','br','in'].includes(country.code)).map((country,index)=><li className="flag-item" key={country.code} title={country.labels[lang]||country.name}><img src={`/assets/flags/${country.code}.svg`} alt={country.labels[lang]||country.name} width="48" height="36" loading={index<14&&copyIndex===0?'eager':'lazy'} decoding="async"/></li>)}</ul>)}</div>
+      <div className="flag-track">{[0,1].map(copyIndex=><ul key={copyIndex} className="flag-group" aria-hidden={copyIndex===1?true:undefined}>{strip.map((country,index)=><li className="flag-item" key={country.code} title={country.labels[lang]||country.name}><img src={country.src} alt={country.labels[lang]||country.name} width="48" height="36" loading={index<14&&copyIndex===0?'eager':'lazy'} decoding="async"/></li>)}</ul>)}</div>
     </div>
   </section>;
 }

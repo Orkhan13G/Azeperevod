@@ -1,6 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {ArrowUpRight,ArrowRight,ArrowUp,Menu,X,Mail,Phone,MapPin,Scale,FileText,Globe2,Landmark,BookOpen,Settings,IdCard,HeartPulse,MessageSquare,ShieldCheck,Clock3,CheckCircle2,ChevronDown,Check,ExternalLink,Cookie,LockKeyhole,BriefcaseBusiness,Linkedin,Facebook,Gavel,AppWindow,BookOpenText,Cog,ContactRound,Stethoscope,Mails} from 'lucide-react';
+import edits from './edits.json';
 import {translations} from './i18n';
 import {contact,prices,paymentMethods,brandLogo} from './data';
 import '@fontsource-variable/manrope';
@@ -17,7 +18,7 @@ import LegalArt from './LegalArt';
 // ============================================================
 const path=window.location.pathname;
 const lang=path.startsWith('/en')?'en':path.startsWith('/az')?'az':'ru';
-const t=translations[lang];
+const t={...translations[lang], ...edits[lang]};
 const city={ru:'Баку, Азербайджан',en:'Baku, Azerbaijan',az:'Bakı, Azərbaycan'}[lang];
 const labels=['AZ','EN','RU'];
 const languageLinks=['/az/','/en/','/'];

@@ -123,3 +123,6 @@ This document is the portable memory. Keep it current when the owner approves a 
 - December 11 portrait: exact supplied 1280×1280 JPEG from WhatsApp ZIP installed as zaur-20261211.jpg (square source, no artificial landscape crop). Desktop portrait column widened about 22%; existing phone image width retained.
 
 - Footer corrected from live Vertero DOM/CSS measurements: 1200px max-width, 12 columns, 60px outer padding; logo/contact/social spans 2/4/6 above email/legal/copyright spans 2/4/4 with a two-column offset. Email shares the lower baseline. Breakpoints 1024px and 640px; tablet/social and mobile/footer are centered. Privacy and cookies share one control with both texts preserved. Brand colors and actual social destinations retained.
+
+## Owner handoff
+See HANDOFF-RU.md. The development-only editor exports src/edits.json for string overrides and an optional 18-PNG strip package. src/flags.json defines order. Original 15 SVGs remain until the actual assets are imported. Check the Netlify production branch in settings because past pushes updated the preview only.
