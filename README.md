@@ -1,6 +1,6 @@
 # Azeperevod
 
-[Инструкция для Заура — установка, редактор, флаги и публикация](HANDOFF-RU.md)
+[Инструкция для Заура — установка, редактор, флаги и публикация](Instructions.md)
 
 React/Vite source restored from supplied files, with local assets recovered from the previous Netlify deployment.
 
