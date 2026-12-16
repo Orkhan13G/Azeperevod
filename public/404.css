@@ -1,0 +1,8 @@
+body { margin:0; font:1rem/1.6 system-ui,sans-serif; background:#fbf8f1; color:#263b41; min-height:100svh; display:grid; place-items:center }
+main { max-width:38rem; padding:24px }
+img { width:190px; max-width:100% }
+h1 { font-size:clamp(1.75rem,5vw,3rem); line-height:1.15; margin:24px 0 12px }
+nav { display:flex; gap:10px; flex-wrap:wrap; margin-top:24px }
+a { padding:10px 16px; border-radius:8px; background:#294f47; color:white; text-decoration:none }
+a:hover { background:#173e3b }
+a:focus-visible { outline:3px solid #976c30; outline-offset:3px }

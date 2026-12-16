@@ -1,0 +1,5 @@
+
+body{max-width:850px;margin:40px auto;padding:0 18px;background:#fbf8f1;color:#23433e;font:16px/1.55 system-ui}
+section{background:white;padding:20px;border-radius:16px;margin:18px 0}button,select,textarea,input{font:inherit;padding:8px;max-width:100%;box-sizing:border-box}
+button{background:#24544a;color:white;border:0;border-radius:6px;cursor:pointer}button:disabled{opacity:.4}
+textarea,label{display:block;width:100%;margin:8px 0}#rows div{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}img{object-fit:contain}summary{cursor:pointer}output{display:block;color:#974721}
